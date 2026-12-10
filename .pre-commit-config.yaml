@@ -35,7 +35,7 @@ repos:
         args: [--fix]
 
   - repo: https://github.com/typstyle-rs/pre-commit-typstyle
-    rev: 181d66c1744bd300e7bf62a48d7e6a749b328821  # frozen: v0.15.3
+    rev: 4e786df5b4b46bac58f9edc45e0f70bf93be492f  # frozen: v0.15.4
     hooks:
       - id: typstyle
 
