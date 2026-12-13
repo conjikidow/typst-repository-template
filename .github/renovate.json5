@@ -114,7 +114,7 @@
       ],
       fileFormat: 'yaml',
       matchStrings: [
-        'jobs.*.steps[$substringBefore(uses, "@") = "conjikidow/typst-pdf-diff-action"].{ "currentValue": with."typst-version" }',
+        'jobs.*.steps[$substringBefore(uses, "@") = "conjikidow/typst-pdf-diff-action" and $substring(with."typst-version", 0, 1) = "~"].{ "currentValue": with."typst-version" }',
       ],
       depNameTemplate: 'typst/typst',
       datasourceTemplate: 'github-releases',
@@ -128,14 +128,14 @@
       ],
       matchStringsStrategy: 'recursive',
       matchStrings: [
-        "typst-version:\\n(?: +- '[^']+'\\n)+",
-        "(?<indentation> +)- '(?<currentValue>[^']+)'\\n$",
+        '\\n  build-typst:\\n(?:(?:    [^\\n]*)?\\n)*? +typst-version:\\n(?:(?: +#[^\\n]*\\n)* +- [^\\n]*\\n)+',
+        "(?<indentation> +)- '(?<currentValue>~[^']+)'(?: +#[^\\n]*)?\\n$",
       ],
       depNameTemplate: 'typst/typst',
       datasourceTemplate: 'github-releases',
       extractVersionTemplate: '^v(?<version>.+)$',
       versioningTemplate: 'npm',
-      autoReplaceStringTemplate: "{{{indentation}}}- '{{{currentValue}}}'\n{{{indentation}}}- '{{{newValue}}}'\n",
+      autoReplaceStringTemplate: "{{{replaceString}}}{{{indentation}}}- '{{{newValue}}}'\n",
     },
     {
       customType: 'regex',
@@ -144,12 +144,12 @@
       ],
       matchStringsStrategy: 'recursive',
       matchStrings: [
-        'img\\.shields\\.io/badge/typst-[^-]+-',
+        '\\[!\\[Typst Version\\]\\(https://img\\.shields\\.io/badge/typst-[^-)]+-',
         '(?<currentValue>[1-9]?\\d\\.\\d+)-$',
       ],
       depNameTemplate: 'typst/typst',
       datasourceTemplate: 'github-releases',
-      extractVersionTemplate: '^v(?<version>\\d+\\.\\d+)\\.\\d+$',
+      extractVersionTemplate: '^v(?<version>\\d+\\.\\d+)\\.0$',
       versioningTemplate: 'loose',
       autoReplaceStringTemplate: '{{{currentValue}}}%20%7C%20{{{newValue}}}-',
     },
@@ -257,12 +257,14 @@
       matchDepNames: [
         'typst/typst',
       ],
+      separateMultipleMajor: true,
       separateMultipleMinor: true,
+      semanticCommitScope: 'deps-dev',
       commitMessageAction: 'support',
       commitMessageTopic: 'Typst',
       commitMessageExtra: '{{{newMajor}}}.{{{newMinor}}}',
       prBodyNotes: [
-        'Merging this pull request adds Typst {{{newMajor}}}.{{{newMinor}}} to the supported versions: the CI build matrix and the README badge gain it, and the PDF diff switches to it. Close it to keep the current supported versions; Renovate offers the next Typst release again.',
+        'Merging this pull request adds Typst {{{newMajor}}}.{{{newMinor}}} to the supported versions: the CI build matrix and the README badge gain it, and the PDF diff switches to it. If the diff leaves out any of these, Renovate could not read that place in its current form: update it by hand before merging. Close it to keep the current supported versions; Renovate offers the next Typst release again.',
       ],
     },
     {
