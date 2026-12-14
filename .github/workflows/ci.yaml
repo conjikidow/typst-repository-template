@@ -358,7 +358,7 @@ jobs:
           persist-credentials: false
 
       - name: Format Typst
-        uses: typstyle-rs/typstyle-action@29e8697c27707b43f1dc08d3aba17868e14a1ce2 # v1.0.1
+        uses: typstyle-rs/typstyle-action@9d664ac8abb76b15bd98172d182e467e24f6de08 # v1.0.2
 
       - name: Suggest Typst formatting
         if: github.event_name == 'pull_request'
