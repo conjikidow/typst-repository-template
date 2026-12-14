@@ -6,6 +6,23 @@
 
 This is a template repository for Typst projects.
 
+## Typst Package Setup
+
+To develop a Typst package from this template, add a package manifest (`typst.toml`) to the repository root.
+See [Writing a package manifest](https://github.com/typst/packages/blob/main/docs/manifest.md) for its format.
+List the package's entrypoint, or a file that imports it, in `TYPST_TARGET_FILES`
+so that the CI compiles the package (see [CI Setup](#ci-setup)).
+If you set the minimum compiler version, choose one that the CI checks, as listed in the Typst version badge.
+
+To have the [version bumping](#version-bumping-by-labels) update the manifest's version as well, add the following to `.bumpversion.toml`:
+
+```toml
+[[tool.bumpversion.files]]
+filename = "typst.toml"
+search = 'version = "{current_version}"'
+replace = 'version = "{new_version}"'
+```
+
 ## GitHub Actions Permissions Setup
 
 The version-bump workflow creates pull requests, which requires the following setting to be enabled:
@@ -90,14 +107,6 @@ Simply add one of these labels to your pull request before merging.
 A new pull request for the version bump will be automatically created.
 
 The version number is managed via the `.bumpversion.toml` file in the repository root.
-If your project defines its version in specific files (e.g., `typst.toml`, etc.),
-you may need to add entries like the following to `.bumpversion.toml`:
-
-```toml
-[[tool.bumpversion.files]]
-filename = "typst.toml"
-search = 'version = "{current_version}"'
-replace = 'version = "{new_version}"'
-```
+If your project also defines its version in other files, add them to `.bumpversion.toml`.
 
 For more details, see [conjikidow/bump-version-action](https://github.com/conjikidow/bump-version-action).
