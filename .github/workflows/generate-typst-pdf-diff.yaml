@@ -51,6 +51,6 @@ jobs:
         uses: conjikidow/typst-pdf-diff-action@5443b0c461d956ec29a0af9e57255ef8c211a64a # v0.5.0
         with:
           target-files: ${{ env.TYPST_TARGET_FILES }}
-          typst-version: '^0.14.2'
+          typst-version: '~0.14.2'
           base-revision: ${{ github.event_name == 'workflow_dispatch' && inputs.base-revision || '' }}
           head-revision: ${{ github.event_name == 'workflow_dispatch' && inputs.head-revision || '' }}

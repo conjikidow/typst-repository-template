@@ -114,6 +114,52 @@
       ],
       fileFormat: 'yaml',
       matchStrings: [
+        'jobs.*.steps[$substringBefore(uses, "@") = "conjikidow/typst-pdf-diff-action" and $substring($string(with."typst-version"), 0, 1) = "~"].{ "currentValue": with."typst-version" }',
+      ],
+      depNameTemplate: 'typst/typst',
+      datasourceTemplate: 'github-releases',
+      extractVersionTemplate: '^v(?<version>.+)$',
+      versioningTemplate: 'npm',
+    },
+    {
+      customType: 'regex',
+      managerFilePatterns: [
+        '/^\\.github/workflows/.*\\.ya?ml$/',
+      ],
+      matchStringsStrategy: 'recursive',
+      matchStrings: [
+        '\\n  build-typst:\\n(?:(?:    [^\\n]*)?\\n)*? +typst-version:\\n(?:(?: +#[^\\n]*\\n| *\\n)* +- [^\\n]*\\n)+',
+        "\\n(?<indentation> +)- '(?<currentValue>~[^']+)'(?: +#[^\\n]*)?\\n$",
+      ],
+      depNameTemplate: 'typst/typst',
+      datasourceTemplate: 'github-releases',
+      extractVersionTemplate: '^v(?<version>.+)$',
+      versioningTemplate: 'npm',
+      autoReplaceStringTemplate: "{{{replaceString}}}{{{indentation}}}- '{{{newValue}}}'\n",
+    },
+    {
+      customType: 'regex',
+      managerFilePatterns: [
+        '/^README\\.md$/',
+      ],
+      matchStringsStrategy: 'recursive',
+      matchStrings: [
+        '\\[!\\[Typst Version\\]\\(https://img\\.shields\\.io/badge/typst-[^-)]+-',
+        '(?<currentValue>[1-9]?\\d\\.\\d+)-$',
+      ],
+      depNameTemplate: 'typst/typst',
+      datasourceTemplate: 'github-releases',
+      extractVersionTemplate: '^v(?<version>\\d+\\.\\d+)\\.0$',
+      versioningTemplate: 'loose',
+      autoReplaceStringTemplate: '{{{currentValue}}}%20%7C%20{{{newValue}}}-',
+    },
+    {
+      customType: 'jsonata',
+      managerFilePatterns: [
+        '/^\\.github/workflows/.*\\.ya?ml$/',
+      ],
+      fileFormat: 'yaml',
+      matchStrings: [
         'jobs.*.steps[$exists(env.YAMLLINT_VERSION)].{ "currentValue": env.YAMLLINT_VERSION }',
       ],
       depNameTemplate: 'adrienverge/yamllint',
@@ -205,6 +251,21 @@
         'crate-ci/typos',
       ],
       groupName: 'typos',
+    },
+    {
+      description: 'Offer each new Typst minor release as a candidate for the supported versions, which every repository accepts or declines on its own',
+      matchDepNames: [
+        'typst/typst',
+      ],
+      separateMultipleMajor: true,
+      separateMultipleMinor: true,
+      semanticCommitScope: 'deps-dev',
+      commitMessageAction: 'support',
+      commitMessageTopic: 'Typst',
+      commitMessageExtra: '{{{newMajor}}}.{{{newMinor}}}',
+      prBodyNotes: [
+        'Merging this pull request adds Typst {{{newMajor}}}.{{{newMinor}}} to the supported versions: the CI build matrix and the README badge gain it, and the PDF diff switches to it. A place the diff leaves out already has it, or is in a form Renovate does not update, such as an exact version: check it by hand before merging. Close it to keep the current supported versions; Renovate offers the next Typst minor release again.',
+      ],
     },
     {
       matchDepNames: [
