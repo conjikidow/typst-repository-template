@@ -23,7 +23,7 @@ repos:
       - id: typos
 
   - repo: https://github.com/tombi-toml/tombi-pre-commit
-    rev: cb4667e4c669d71ed8cc482417e73ee9a6983741  # frozen: v1.12.2
+    rev: 523d54b27c5b6543947ca8eed9e22a73fa5115d4  # frozen: v1.12.6
     hooks:
       - id: tombi-format
         args: [--error-on-warnings]
@@ -58,7 +58,7 @@ repos:
       - id: no-commit-to-branch
 
   - repo: https://github.com/tombi-toml/tombi-pre-commit
-    rev: cb4667e4c669d71ed8cc482417e73ee9a6983741  # frozen: v1.12.2
+    rev: 523d54b27c5b6543947ca8eed9e22a73fa5115d4  # frozen: v1.12.6
     hooks:
       - id: tombi-lint
         args: [--error-on-warnings]
